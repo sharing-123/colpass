@@ -378,9 +378,9 @@ class Frame:
             except U.UnitMismatch as exc:
                 raise U.UnitMismatch(f"Cannot take the {how} of {col!r}. {exc}") from None
             exprs.append(getattr(nw.col(col), how)().alias(name))
-        if by and self._nw.implementation.is_pyarrow() and "median" in {how for _, how in outputs.values()}:
+        if self._nw.implementation.is_pyarrow() and "median" in {how for _, how in outputs.values()}:
             raise NotImplementedError(
-                "PyArrow only estimates a grouped median and can be far off on small groups. "
+                "PyArrow only estimates a median and can be far off on small columns. "
                 "Move the frame first, for example with to('polars')."
             )
         if not exprs:

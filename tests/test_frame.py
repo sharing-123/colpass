@@ -278,11 +278,12 @@ def test_assign_reads_the_original_columns(make, rows):
     assert rows(out) == [(2.0, 1.0)] and out.units == {"x": "m", "y": "kg"}
 
 
-def test_grouped_median_is_exact_or_refused(make, rows, engine):
+def test_a_median_is_exact_or_refused(make, rows, engine):
     f = make({"site": ["x", "x"], "w": [1.0, 3.0]}, {"w": "kg"})
-    assert rows(f.agg(mid=("w", "median"))) == [(2.0,)]
     if engine == "pyarrow":
-        with pytest.raises(NotImplementedError, match="polars"):
-            f.agg("site", mid=("w", "median"))
+        for by in ((), "site"):
+            with pytest.raises(NotImplementedError, match="polars"):
+                f.agg(by, mid=("w", "median"))
     else:
+        assert rows(f.agg(mid=("w", "median"))) == [(2.0,)]
         assert rows(f.agg("site", mid=("w", "median"))) == [("x", 2.0)]

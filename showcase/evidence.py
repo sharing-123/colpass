@@ -233,7 +233,7 @@ def cost():
     runs = [tuple(map(float, subprocess.check_output([sys.executable, "-c", code]).split())) for _ in range(7)]
     out["import_ms"], out["first_unit_ms"] = (round(statistics.median(c), 0) for c in zip(*runs))
     small = cp.tag(pa.table({"weight": [1.0]}), {"weight": "kg"}, source="rotterdam.parquet")
-    out["passport_bytes"] = len(small.to_arrow().schema.field("weight").metadata[b"colpass"])
+    out["passport"] = small.to_arrow().schema.field("weight").metadata[b"colpass"].decode()
     out["rows"] = 2 * n
     return out
 

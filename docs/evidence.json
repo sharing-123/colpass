@@ -893,26 +893,26 @@
  },
  "cost": {
   "pandas": {
-   "bare": 65.16,
-   "ours": 69.32,
-   "extra": 3.1,
+   "bare": 56.34,
+   "ours": 63.76,
+   "extra": 1.99,
    "extra_iqr": [
-    -2.4,
-    7.22
+    -2.03,
+    3.57
    ]
   },
   "polars": {
-   "bare": 17.51,
-   "ours": 19.59,
-   "extra": 1.79,
+   "bare": 17.53,
+   "ours": 19.74,
+   "extra": 2.2,
    "extra_iqr": [
-    1.03,
-    2.76
+    0.97,
+    3.75
    ]
   },
-  "import_ms": 224.0,
-  "first_unit_ms": 984.0,
-  "passport_bytes": 50,
+  "import_ms": 216.0,
+  "first_unit_ms": 845.0,
+  "passport": "{\"v\":1,\"unit\":\"kg\",\"source\":[\"rotterdam.parquet\"]}",
   "rows": 2000000
  },
  "versions": {
