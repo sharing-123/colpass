@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://github.com/sharing-123/colpass/actions/runs/51629170280"><img src="https://img.shields.io/badge/CI-Linux_Windows_macOS-8c1a30?style=for-the-badge&labelColor=1d080e" alt="CI on Linux, Windows and macOS"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11_to_3.14-a85a43?style=for-the-badge&labelColor=1d080e" alt="Python 3.11 to 3.14"></a>
+  <a href="https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb"><img src="https://img.shields.io/badge/Notebook-open_in_Colab-c98a6f?style=for-the-badge&labelColor=1d080e" alt="Open the notebook in Colab"></a>
   <a href="docs/spec-v1.md"><img src="https://img.shields.io/badge/Format-one_page-7d5a5c?style=for-the-badge&labelColor=1d080e" alt="The format fits on one page"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5a2430?style=for-the-badge&labelColor=1d080e" alt="MIT license"></a>
 </p>
@@ -25,9 +26,11 @@ One warehouse weighs parcels in kilograms and another in pounds. Both write a co
 ## Try it
 
 ```bash
-pip install git+https://github.com/sharing-123/colpass
+pip install colpass
 colpass demo
 ```
+
+If you would rather click than install, the [notebook](https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb) runs in the browser and goes from two small files to your own in thirteen short steps.
 
 The demo writes those two Parquet files to a temporary folder and stacks them twice. With colpass the second attempt ends here.
 
@@ -49,9 +52,23 @@ colpass check january.tagged.parquet february.tagged.parquet
 
 ## Using it
 
+Say what the columns measure, once, and save. From then on the file knows its own units.
+
 ```python
 import colpass as cp
+import pandas as pd
 
+df = pd.DataFrame({"parcel": [1, 2], "weight": [12.4, 8.1]})
+f = cp.tag(df, {"weight": "kg"}, source="rotterdam.csv")
+
+f.convert(weight="lb").native       # the same rows in pounds, as a pandas frame
+f.write_parquet("rotterdam.parquet")
+cp.read_parquet("rotterdam.parquet").units["weight"]    # 'kg'
+```
+
+colpass works on the libraries you already have, so install pandas, Polars or DuckDB as you need them. A fuller job on Polars looks like this, with files that also carry a depot and a price.
+
+```python
 a = cp.read_parquet("rotterdam.parquet", engine="polars")
 b = cp.read_parquet("memphis.parquet", engine="polars").convert(weight="kg")
 
@@ -65,7 +82,7 @@ total.native                        # an ordinary Polars frame
 total.to("duckdb")                  # the same thing as a DuckDB relation
 ```
 
-`cp.tag(df, {"weight": "kg"})` wraps a frame you already have. Your frame is not modified, and `.native` hands back the plain object at any point.
+`cp.tag` wraps a frame you already have. Your frame is not modified, and `.native` hands back the plain object at any point.
 
 The supported operations are `select`, `drop`, `rename`, `filter`, `assign`, `join`, `agg`, `concat`, `convert` and `to`. Adding, subtracting and comparing need equal units. Multiplying and dividing work out the new one. Averages of temperatures are fine and their sums are refused, since 20 °C plus 20 °C is not 40 °C of anything.
 
@@ -79,7 +96,7 @@ orders = bandung.convert(price="USD", rate=rate)
 orders.passports["price"].rates     # ('1 USD = 16000 IDR on 2026-12-01',)
 ```
 
-[examples/orders.py](examples/orders.py) runs that case from start to finish.
+[examples/orders.py](examples/orders.py) runs that case from start to finish, and the [notebook](https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb) ends with a table of every call on one page.
 
 <p align="center"><img src="assets/passport.webp" width="100%" alt="Fifty marble tiles spell out the JSON of one passport and a wax seal is pressed below"></p>
 <p align="center"><sub>One tile per byte. This is everything colpass adds to the weight column in Rotterdam.</sub></p>

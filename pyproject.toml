@@ -24,6 +24,7 @@ colpass = "colpass.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/sharing-123/colpass"
+Notebook = "https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb"
 Issues = "https://github.com/sharing-123/colpass/issues"
 Changelog = "https://github.com/sharing-123/colpass/blob/main/CHANGELOG.md"
 
@@ -31,7 +32,7 @@ Changelog = "https://github.com/sharing-123/colpass/blob/main/CHANGELOG.md"
 test = ["pytest>=8", "pytest-xdist>=3.6", "hypothesis>=6.100", "pandas>=2.2.2", "polars>=1.20", "duckdb>=1.1"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/assets", "/docs", "/showcase", "/.github"]
+exclude = ["/.hypothesis", "/assets", "/docs", "/showcase", "/.github"]
 
 # PyPI cannot resolve relative links, so they are made absolute at build time.
 [tool.hatch.metadata.hooks.fancy-pypi-readme]
