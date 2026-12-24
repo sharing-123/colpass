@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[project]
+name = "colpass"
+version = "0.1.0"
+description = "Units and sources that stay with a column across pandas, Polars, DuckDB and Parquet."
+dynamic = ["readme"]
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["narwhals>=2.0", "pint>=0.24", "pyarrow>=16"]
+keywords = ["units", "metadata", "arrow", "parquet", "pandas", "polars", "duckdb", "data-quality"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.scripts]
+colpass = "colpass.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sharing-123/colpass"
+Issues = "https://github.com/sharing-123/colpass/issues"
+Changelog = "https://github.com/sharing-123/colpass/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist", "hypothesis", "pandas>=2.2", "polars>=1.20", "duckdb>=1.1"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/assets", "/docs", "/showcase", "/.github"]
+
+# PyPI cannot resolve relative links, so they are made absolute at build time.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+substitutions = [
+  { pattern = """(src|srcset)=(["'])(?!https?:)""", replacement = '\1=\2https://github.com/sharing-123/colpass/raw/main/' },
+  { pattern = """href=(["'])(?!https?:|#)""", replacement = 'href=\1https://github.com/sharing-123/colpass/blob/main/' },
+  { pattern = '\]\((?!https?:|#)', replacement = '](https://github.com/sharing-123/colpass/blob/main/' },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

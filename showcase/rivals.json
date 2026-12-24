@@ -1,0 +1,19 @@
+{
+ "pint-pandas 0.8.0": {
+  "kg + lb": "[Quantity(np.float64(139.85322498), \"kilogram\")]",
+  "concat, dtype": "object",
+  "write Parquet": "raises ArrowTypeError, ('Did not pass numpy.dtype object', 'Conversion failed for column w with type pint[kilogram][Float64]')"
+ },
+ "polars-units 0.1.0a4": {
+  "pound": "raises UnitNotFoundError, Unit with symbol 'lb' not found in registry.",
+  "min.unit.add(h)": "90.0",
+  "min + h, plain operator": "raises SchemaError, failed to determine supertype of ext[q['min']] and ext[q['h']]",
+  "concat min and h": "raises SchemaError, type Extension(PyExtensionType(name='polars_units.quantity', metadata='{\"components\": [{\"symbol\": \"h\", \"exponent\": 1, \"s",
+  "sum": "raises InvalidOperationError, `sum` operation not supported for dtype `ext[q['min']]` This error occurred in the following expression: col(\"w\").sum()",
+  "Parquet round trip": "Schema({'w': Quantity(min)})",
+  "to pandas, dtype": "float64"
+ },
+ "polars-config-meta 0.3.4": {
+  "concat kg and lb": "sum 224.0, metadata {}"
+ }
+}
