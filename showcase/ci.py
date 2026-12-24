@@ -1,8 +1,10 @@
-"""Count the tests that passed in the latest green CI run. Writes docs/ci.json."""
+"""Fetch the latest green CI run. Writes its test counts to docs/ci.json and its docs/evidence.json."""
 
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -21,5 +23,9 @@ for line in log.splitlines():
         assert " failed" not in text and " skipped" not in text, line
 environments = [{"name": name, "passed": n} for name, n in sorted(passed.items())]
 out = {"environments": environments, "total": sum(passed.values()), "commit": run["headSha"][:7], "url": run["url"]}
-Path(__file__).parent.parent.joinpath("docs", "ci.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf8", newline="\n")
+docs = Path(__file__).parent.parent / "docs"
+with tempfile.TemporaryDirectory() as tmp:
+    gh("run", "download", str(run["databaseId"]), "-n", "evidence", "-D", tmp)
+    shutil.copy(Path(tmp) / "evidence.json", docs / "evidence.json")
+(docs / "ci.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf8", newline="\n")
 print(out["total"], *passed.items(), sep="\n")
