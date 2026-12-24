@@ -30,7 +30,7 @@ pip install colpass
 colpass demo
 ```
 
-If you would rather click than install, the [notebook](https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb) runs in the browser and goes from two small files to your own in thirteen short steps.
+If you would rather click than install, the [notebook](https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb) runs in the browser and goes from two small files to your own in twelve short steps.
 
 The demo writes those two Parquet files to a temporary folder and stacks them twice. With colpass the second attempt ends here.
 
