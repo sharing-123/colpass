@@ -24,6 +24,7 @@ colpass = "colpass.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/sharing-123/colpass"
+Showcase = "https://sharing-123.github.io/colpass/"
 Notebook = "https://colab.research.google.com/github/sharing-123/colpass/blob/main/colpass.ipynb"
 Issues = "https://github.com/sharing-123/colpass/issues"
 Changelog = "https://github.com/sharing-123/colpass/blob/main/CHANGELOG.md"

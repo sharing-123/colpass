@@ -74,7 +74,10 @@ async function start() {
     set.tags.forEach((t, i) => {
       const text = typeof t.text === 'function' ? t.text(u) : t.text, n = set.nodes[i]; if (n.textContent !== text) n.textContent = text;
       at.copy(t.at).applyMatrix4(set.group.matrixWorld).project(camera); n.style.opacity = Math.min(1, t.show(u)) * alpha;
-      n.style.transform = `translate(${((at.x + 1) / 2 * innerWidth).toFixed(1)}px, ${((1 - at.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%, -50%)`;
+      let x = (at.x + 1) / 2 * innerWidth;
+      const half = n.offsetWidth / 2 + 10;
+      if (small() && x > 0 && x < innerWidth) x = Math.min(Math.max(x, half), innerWidth - half);  // keep the whole label on a phone
+      n.style.transform = `translate(${x.toFixed(1)}px, ${((1 - at.y) / 2 * innerHeight).toFixed(1)}px) translate(-50%, -50%)`;
     });
   }
   const mix = THREE.MathUtils.lerp, SIDE = 0.205, look = i => { const [x, y, z, up = 0.35] = sets[i].look; return { x: x + i * GAP, y, z, up, side: i % 2 ? -SIDE : SIDE, focus: sets[i].focus }; };

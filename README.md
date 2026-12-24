@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="#using-it">Using it</a> &nbsp;·&nbsp; <a href="#what-we-measured">What we measured</a> &nbsp;·&nbsp; <a href="#limits">Limits</a> &nbsp;·&nbsp; <a href="docs/spec-v1.md">The format</a>
+  <a href="https://sharing-123.github.io/colpass/">Walk through the hall</a> &nbsp;·&nbsp; <a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="#using-it">Using it</a> &nbsp;·&nbsp; <a href="#what-we-measured">What we measured</a> &nbsp;·&nbsp; <a href="#limits">Limits</a> &nbsp;·&nbsp; <a href="docs/spec-v1.md">The format</a>
 </p>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg"><img src="assets/stats-dark.svg" width="100%" alt="A bare library keeps the unit in 9 of 32 cases, colpass keeps or refuses in 32 of 32, 96 of 96 engine crossings are intact, and 1,631 test runs pass"></picture>
@@ -175,7 +175,7 @@ Passports store file names, never full paths, and those names travel with the fi
 
 <p align="center"><img src="assets/phone.webp" width="38%" alt="The showcase on a narrow screen"></p>
 
-The hall is a static page in [docs](docs) that you can serve locally with `python -m http.server -d docs`. To rebuild the numbers and pictures, install the test extra and run these in order. The third one needs Chrome, playwright and Pillow, and the last one also checks each number in this file against the evidence.
+The [hall](https://sharing-123.github.io/colpass/) is a static page in [docs](docs) that you can also serve locally with `python -m http.server -d docs`. To rebuild the numbers and pictures, install the test extra and run these in order. The third one needs Chrome, playwright and Pillow, and the last one also checks each number in this file against the evidence.
 
 ```bash
 pytest
