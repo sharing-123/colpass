@@ -15,5 +15,20 @@
  },
  "polars-config-meta 0.3.4": {
   "concat kg and lb": "sum 224.0, metadata {}"
+ },
+ "df_file_interchange 0.0.16a0": {
+  "read kg without a context": "raises TypeError, Neither context supplied nor is subclass of FIBaseUnit. classname=<function safe_str_output>",
+  "units after a round trip": "['kg', 'lb']",
+  "type of the frame it returns": "pandas.core.frame.DataFrame",
+  "concat kg and lb, sum": "224.0",
+  "kg + lb": "[224.0]",
+  "attrs on the frame": "{}",
+  "unit in the Parquet field": "None",
+  "where the unit is": "['rotterdam.yaml']",
+  "a unit called banana": "banana"
+ },
+ "typedframes 0.17.0": {
+  "adds and stacks kg and lb": "exit 0, ✓ Checked 1 file ℹ 3/3 DataFrames had column info (100%) — DataFrame schema coverage, not a pass/fail result",
+  "same file with a misspelt column": "exit 1, \\typo.py:20:7: error[unknown-column] Column 'wieght' does not exist in Rotterdam {weight} (defined at \\typo.py:7) (did you mean 'weight'?) ✗ Found 1 error in 1 file ℹ 3/3 DataFrames had column info (100%) — DataFrame schema coverage, not a pass/fail result"
  }
 }
