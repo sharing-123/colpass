@@ -893,31 +893,31 @@
  },
  "cost": {
   "pandas": {
-   "bare": 56.34,
-   "ours": 63.76,
-   "extra": 1.99,
+   "bare": 35.19,
+   "ours": 35.76,
+   "extra": 0.58,
    "extra_iqr": [
-    -2.03,
-    3.57
+    0.35,
+    0.73
    ]
   },
   "polars": {
-   "bare": 17.53,
-   "ours": 19.74,
-   "extra": 2.2,
+   "bare": 31.55,
+   "ours": 32.53,
+   "extra": 1.35,
    "extra_iqr": [
-    0.97,
-    3.75
+    0.54,
+    2.03
    ]
   },
-  "import_ms": 216.0,
-  "first_unit_ms": 845.0,
+  "import_ms": 32.0,
+  "first_unit_ms": 220.0,
   "passport": "{\"v\":1,\"unit\":\"kg\",\"source\":[\"rotterdam.parquet\"]}",
   "rows": 2000000
  },
  "versions": {
-  "python": "3.12.10",
-  "system": "Windows",
+  "python": "3.13.18",
+  "system": "Linux",
   "colpass": "0.1.0",
   "pandas": "3.1.2",
   "polars": "2.2.0",

@@ -95,7 +95,7 @@ async function start() {
     const last = CHAPTERS.length - 1, i = Math.min(last, Math.max(0, Math.floor(s))), f = s - i, t = i < last ? ease(f, 0.74, 1) : 0, a = look(i), near = t < 0.5 ? i : i + 1, p = { ...a };
     if (t) { const b = look(i + 1); for (const k in p) p[k] = mix(a[k], b[k], t); }
     only(sets[i], ...(t ? [sets[i + 1]] : [])); if (t) sets[near === i ? i + 1 : i].update(clock(near === i ? i + 1 : i));
-    const alpha = t < 0.5 ? 1 - ease(t, 0.02, 0.22) : ease(t, 0.8, 0.98), u = clock(near);
+    const alpha = t < 0.5 ? 1 - ease(t, 0.02, 0.22) : ease(t, 0.94, 1), u = clock(near);
     write(CHAPTERS[near].html, near % 2 ? 'right' : 'left', alpha); shoot(p, sets[near], u, alpha, Math.sin(t * Math.PI) * 1.6);
   }
 

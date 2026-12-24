@@ -1,0 +1,35 @@
+{
+ "environments": [
+  {
+   "name": "macos-latest, Python 3.13, highest dependencies",
+   "passed": 233
+  },
+  {
+   "name": "ubuntu-latest, Python 3.11, highest dependencies",
+   "passed": 233
+  },
+  {
+   "name": "ubuntu-latest, Python 3.11, lowest-direct dependencies",
+   "passed": 233
+  },
+  {
+   "name": "ubuntu-latest, Python 3.12, highest dependencies",
+   "passed": 233
+  },
+  {
+   "name": "ubuntu-latest, Python 3.13, highest dependencies",
+   "passed": 233
+  },
+  {
+   "name": "ubuntu-latest, Python 3.14, highest dependencies",
+   "passed": 233
+  },
+  {
+   "name": "windows-latest, Python 3.13, highest dependencies",
+   "passed": 233
+  }
+ ],
+ "total": 1631,
+ "commit": "9a91fbf",
+ "url": "https://github.com/sharing-123/colpass/actions/runs/51629170280"
+}
