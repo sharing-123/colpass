@@ -48,8 +48,8 @@ def parse(text):
     """Turn a unit string into a pint unit, or raise UnitError."""
     import pint
 
-    if not isinstance(text, str) or not text.strip():
-        raise UnitError(f"A unit must be a non-empty string, got {text!r}. Use '1' for a ratio.")
+    if not isinstance(text, str) or not text.strip() or not text.isprintable():
+        raise UnitError(f"A unit must be a printable, non-empty string, got {text!r}. Use '1' for a ratio.")
     try:
         return registry().parse_units(text)
     except (pint.PintError, ValueError, TypeError, AttributeError, SyntaxError) as exc:
