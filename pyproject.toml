@@ -9,7 +9,7 @@ description = "Units and sources that stay with a column across pandas, Polars, 
 dynamic = ["readme"]
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = ["narwhals>=2.0", "pint>=0.24", "pyarrow>=16"]
+dependencies = ["narwhals>=2.0", "pint>=0.24.4", "pyarrow>=16"]
 keywords = ["units", "metadata", "arrow", "parquet", "pandas", "polars", "duckdb", "data-quality"]
 classifiers = [
     "Development Status :: 3 - Alpha",
